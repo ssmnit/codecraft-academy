@@ -79,6 +79,7 @@
         <button data-nav="reels" type="button" class="nav-btn rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-surface2 hover:text-white">Reels &amp; Videos</button>
         <button data-nav="notes" type="button" class="nav-btn rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-surface2 hover:text-white">ML Notes</button>
         <button data-nav="quiz" type="button" class="nav-btn rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-surface2 hover:text-white">Interview Quiz</button>
+        <button data-nav="projects" type="button" class="nav-btn rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-surface2 hover:text-white">GitHub Projects</button>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -100,6 +101,7 @@
         <button data-nav="reels" type="button" class="nav-btn w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-200 hover:bg-surface2">Reels &amp; Videos</button>
         <button data-nav="notes" type="button" class="nav-btn w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-200 hover:bg-surface2">ML Notes</button>
         <button data-nav="quiz" type="button" class="nav-btn w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-200 hover:bg-surface2">Interview Quiz</button>
+        <button data-nav="projects" type="button" class="nav-btn w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-200 hover:bg-surface2">GitHub Projects</button>
       </div>
     </div>
   </header>
@@ -169,6 +171,10 @@
           <i data-lucide="sparkles" class="h-4 w-4 text-emerald-400"></i>
           <span>Interview Quick Quiz</span>
         </button>
+        <button data-tab="projects" type="button" class="main-tab inline-flex items-center gap-2 rounded-xl border border-borderc bg-surface px-4 py-2.5 text-sm font-semibold text-slate-300 transition hover:text-white">
+          <i data-lucide="folder-git-2" class="h-4 w-4 text-violet-400"></i>
+          <span>GitHub Projects (8)</span>
+        </button>
       </div>
 
       <button id="toggleSavedFilterBtn" type="button"
@@ -237,6 +243,26 @@
           <div id="quizContainer" class="mt-6"></div>
         </div>
       </div>
+    </section>
+
+    <!-- TAB 4: GITHUB CLASSIFICATION PROJECTS -->
+    <section id="panel-projects" class="hidden space-y-6">
+      <div class="glass-card flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-violet-500/15 px-3 py-1 text-xs font-semibold text-violet-300">
+            <i data-lucide="git-branch" class="h-3.5 w-3.5"></i>
+            Complete Classification Track · 8 End-to-End Projects
+          </span>
+          <h2 class="mt-2 text-xl font-extrabold text-white">Hands-On ML Projects on GitHub</h2>
+          <p class="mt-1 text-sm text-slate-400">Every project includes simple English notes, rendered LaTeX equations, dataset (CSV), runnable Python script, Jupyter Notebook, and real plots.</p>
+        </div>
+        <a href="https://github.com/ssmnit/codecraft-academy/tree/main/classification" target="_blank" rel="noopener noreferrer"
+           class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-95">
+          <i data-lucide="external-link" class="h-4 w-4"></i>
+          <span>Open Classification Repo</span>
+        </a>
+      </div>
+      <div id="projectsGrid" class="grid gap-4 md:grid-cols-2"></div>
     </section>
   </main>
 
@@ -846,9 +872,112 @@ print(f"p-value: {p_val:.4f} ->", "Ship Model B!" if p_val < 0.05 else "Keep Mod
       document.body.removeChild(ta);
     }
 
+
+    const GITHUB_PROJECTS = [
+      {
+        num: "01",
+        folder: "01-logistic-regression-placement",
+        title: "Logistic Regression — Campus Placement Shortlisting",
+        useCase: "Predict student shortlisting using CGPA, DSA score, internships & communication.",
+        metrics: "600 rows · 85.0% Acc · 0.830 AUC · Best F1 at τ=0.34",
+        tags: ["Sigmoid", "Log-Odds", "Log Loss", "Threshold Tuning"]
+      },
+      {
+        num: "02",
+        folder: "02-knn-delivery-tier",
+        title: "KNN — Food Delivery Speed Tier",
+        useCase: "Classify fast vs. delayed deliveries and prove why Feature Scaling is mandatory.",
+        metrics: "600 rows · Unscaled 56.7% → Scaled 89.2% (+32.5% Gain!)",
+        tags: ["Euclidean vs Manhattan", "Optimal K", "StandardScaler"]
+      },
+      {
+        num: "03",
+        folder: "03-naive-bayes-upi-spam",
+        title: "Naive Bayes — Indian SMS & UPI Scam Detector",
+        useCase: "Detect fake KYC, lottery & UPI scam SMS messages in real time.",
+        metrics: "650 messages · TF-IDF + MultinomialNB · Top Scam Words",
+        tags: ["Bayes Theorem", "Laplace Smoothing", "TF-IDF"]
+      },
+      {
+        num: "04",
+        folder: "04-decision-tree-finkart-loan",
+        title: "Decision Tree (CART) — FinKart Loan Approval",
+        useCase: "Directly linked to our Decision Tree Reel: Gini/Entropy from scratch & pruning.",
+        metrics: "700 loans · Unpruned 87.1% → Pruned (depth=4) 92.9% Test Acc",
+        tags: ["Gini vs Entropy", "Overfitting Proof", "Pruning"]
+      },
+      {
+        num: "05",
+        folder: "05-svm-kernel-trick",
+        title: "SVM & Kernel Trick — Non-Linear Fraud Zones",
+        useCase: "Separate concentric safe vs. anomaly rings where Linear SVM fails.",
+        metrics: "600 txns · Linear SVM 64.2% → RBF Kernel 100.0% (51 SVs)",
+        tags: ["Max Margin", "Support Vectors", "RBF Kernel"]
+      },
+      {
+        num: "06",
+        folder: "06-random-forest-churn",
+        title: "Random Forest — Telecom & OTT Churn Predictor",
+        useCase: "Predict subscription cancellations and reduce single-tree variance via Bagging.",
+        metrics: "800 users · Single Tree 60.0% → RF 75.0% (OOB 72.7%)",
+        tags: ["Bagging", "Feature Subsampling", "OOB Score"]
+      },
+      {
+        num: "07",
+        folder: "07-boosting-credit-risk",
+        title: "Boosting — Bank Credit Default Risk Scoring",
+        useCase: "Compare AdaBoost, Gradient Boosting & HistGradientBoosting sequentially.",
+        metrics: "900 loans · AdaBoost 0.844 AUC · HistGB 0.814 AUC",
+        tags: ["Sequential Learning", "Pseudo-Residuals", "Learning Rate"]
+      },
+      {
+        num: "08",
+        folder: "08-metrics-imbalanced-mastery",
+        title: "Metrics & Imbalanced Fraud — 7-Model Benchmark",
+        useCase: "Expose the Accuracy Paradox (90.9% Dummy Acc, 0% Recall) & benchmark all 7 models.",
+        metrics: "1,500 txns · 9.2% Fraud · ROC-AUC vs PR-AUC Curves",
+        tags: ["Accuracy Paradox", "Precision/Recall/F1", "PR-AUC"]
+      }
+    ];
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      if (!grid) return;
+      const base = 'https://github.com/ssmnit/codecraft-academy/tree/main/classification/';
+      const blob = 'https://github.com/ssmnit/codecraft-academy/blob/main/classification/';
+      grid.innerHTML = GITHUB_PROJECTS.map(p => `
+        <article class="glass-card flex flex-col justify-between rounded-2xl p-5 transition hover:border-violet-400/50">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-lg bg-violet-500/15 px-2.5 py-1 font-mono text-xs font-bold text-violet-300">PROJECT ${p.num}</span>
+              <span class="text-xs font-medium text-emerald-300">${p.metrics}</span>
+            </div>
+            <h3 class="mt-3 text-base font-bold text-white">${p.title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-400">${p.useCase}</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              ${p.tags.map(t => `<span class="rounded-md border border-borderc bg-obsidian px-2 py-0.5 text-[11px] font-medium text-slate-300">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2 border-t border-borderc pt-3.5">
+            <a href="${base}${p.folder}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-sky-500/15 px-3 py-2 text-xs font-semibold text-sky-300 transition hover:bg-sky-500/25">
+              <i data-lucide="file-code-2" class="h-3.5 w-3.5"></i>
+              <span>README &amp; Code</span>
+            </a>
+            <a href="${blob}${p.folder}/notebook.ipynb" target="_blank" rel="noopener noreferrer"
+               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-borderc bg-surface2 px-3 py-2 text-xs font-semibold text-amber-300 transition hover:border-amber-400/50">
+              <i data-lucide="book-open" class="h-3.5 w-3.5"></i>
+              <span>Open Notebook</span>
+            </a>
+          </div>
+        </article>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
     function switchTab(tab) {
       state.activeTab = tab;
-      ['reels', 'notes', 'quiz'].forEach(t => {
+      ['reels', 'notes', 'quiz', 'projects'].forEach(t => {
         document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.main-tab').forEach(btn => {
@@ -861,6 +990,7 @@ print(f"p-value: {p_val:.4f} ->", "Ship Model B!" if p_val < 0.05 else "Keep Mod
       if (tab === 'reels') renderReels();
       if (tab === 'notes') renderNotes();
       if (tab === 'quiz') renderQuiz();
+      if (tab === 'projects') renderProjects();
     }
 
     function renderCategoryFilters() {
