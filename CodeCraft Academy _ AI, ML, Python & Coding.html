@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeCraft Academy | AI, ML, Python & Coding</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            obsidian: '#06070B',
+            surface: '#0E1118',
+            surface2: '#151A26',
+            borderc: '#232A3B',
+            accentCyan: '#38BDF8',
+            accentAmber: '#FACC15',
+            accentEmerald: '#10B981',
+            accentPurple: '#8B5CF6',
+            accentRose: '#EC4899'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #06070B;
+      color: #F3F4F6;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.16), rgba(139, 92, 246, 0.08) 38%, rgba(6, 7, 11, 0) 70%);
+    }
+    .glass-card {
+      background: rgba(14, 17, 24, 0.88);
+      border: 1px solid rgba(35, 42, 59, 0.95);
+      backdrop-filter: blur(12px);
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .code-block {
+      background: #080A10;
+      border: 1px solid #1E2536;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(139, 92, 246, 0.18));
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #FFFFFF;
+    }
+    .note-active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-borderc/80 bg-obsidian/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-violet-500 font-bold text-slate-950 shadow-lg shadow-sky-500/20">CC</span>
+        <div>
+          <div class="text-sm font-bold tracking-tight text-white sm:text-base">CodeCraft Academy</div>
+          <div class="text-xs text-slate-400">@learncodecraft · AI, ML, Python</div>
+        </div>
+      </button>
+
+      <nav class="hidden items-center gap-2 md:flex">
+        <button data-nav="reels" type="button" class="nav-btn rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-surface2 hover:text-white">Reels &amp; Videos</button>
+        <button data-nav="notes" type="button" class="nav-btn rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-surface2 hover:text-white">ML Notes</button>
+        <button data-nav="quiz" type="button" class="nav-btn rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-surface2 hover:text-white">Interview Quiz</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://www.instagram.com/learncodecraft" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-sky-500 to-violet-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:brightness-110 sm:px-4 sm:text-sm">
+          <i data-lucide="instagram" class="h-4 w-4"></i>
+          <span>Follow @learncodecraft</span>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu"
+                class="inline-flex items-center justify-center rounded-lg border border-borderc bg-surface p-2 text-slate-300 md:hidden">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileNav" class="hidden border-t border-borderc bg-surface px-4 py-3 md:hidden">
+      <div class="flex flex-col gap-1.5">
+        <button data-nav="reels" type="button" class="nav-btn w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-200 hover:bg-surface2">Reels &amp; Videos</button>
+        <button data-nav="notes" type="button" class="nav-btn w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-200 hover:bg-surface2">ML Notes</button>
+        <button data-nav="quiz" type="button" class="nav-btn w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-200 hover:bg-surface2">Interview Quiz</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-glow border-b border-borderc/70">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <div class="mx-auto max-w-3xl text-center">
+        <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1.5 text-xs font-semibold text-sky-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span>@learncodecraft · Hinglish Visual ML &amp; Coding Hub</span>
+        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          AI, ML, Python &amp; Coding — <span class="bg-gradient-to-r from-sky-400 via-amber-300 to-emerald-400 bg-clip-text text-transparent">Visual Reels + Interview Notes</span>
+        </h1>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          Every Instagram Reel breakdown, intuition diagram, formula cheat sheet, and Python <code class="rounded bg-surface2 px-1.5 py-0.5 font-mono text-xs text-sky-300">scikit-learn</code> snippet in one fast, distraction-free study portal.
+        </p>
+
+        <!-- Primary View Switcher -->
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <button id="ctaReelsBtn" type="button"
+                  class="inline-flex items-center gap-2 rounded-xl bg-sky-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-300">
+            <i data-lucide="play-circle" class="h-4 w-4"></i>
+            <span>Browse Reels Library</span>
+          </button>
+          <button id="ctaNotesBtn" type="button"
+                  class="inline-flex items-center gap-2 rounded-xl border border-borderc bg-surface px-5 py-3 text-sm font-bold text-white transition hover:border-sky-400/60 hover:bg-surface2">
+            <i data-lucide="book-open" class="h-4 w-4 text-amber-400"></i>
+            <span>Open Detailed ML Notes</span>
+          </button>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="mt-9 grid grid-cols-3 gap-3 sm:gap-5">
+          <div class="glass-card rounded-2xl p-3.5 sm:p-4">
+            <div id="statReelsCount" class="text-xl font-extrabold text-sky-400 sm:text-2xl">12</div>
+            <div class="mt-0.5 text-xs text-slate-400">Visual ML Reels</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5 sm:p-4">
+            <div id="statNotesCount" class="text-xl font-extrabold text-amber-400 sm:text-2xl">7</div>
+            <div class="mt-0.5 text-xs text-slate-400">Detailed Note Modules</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5 sm:p-4">
+            <div id="statBookmarkedCount" class="text-xl font-extrabold text-emerald-400 sm:text-2xl">0</div>
+            <div class="mt-0.5 text-xs text-slate-400">Saved Study Items</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <!-- Section Tabs -->
+    <div class="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-borderc pb-4">
+      <div class="flex flex-wrap gap-2">
+        <button data-tab="reels" type="button" class="main-tab tab-active inline-flex items-center gap-2 rounded-xl border border-borderc px-4 py-2.5 text-sm font-semibold transition">
+          <i data-lucide="film" class="h-4 w-4 text-sky-400"></i>
+          <span>Videos &amp; Reels</span>
+        </button>
+        <button data-tab="notes" type="button" class="main-tab inline-flex items-center gap-2 rounded-xl border border-borderc bg-surface px-4 py-2.5 text-sm font-semibold text-slate-300 transition hover:text-white">
+          <i data-lucide="notebook-pen" class="h-4 w-4 text-amber-400"></i>
+          <span>Detailed ML Notes</span>
+        </button>
+        <button data-tab="quiz" type="button" class="main-tab inline-flex items-center gap-2 rounded-xl border border-borderc bg-surface px-4 py-2.5 text-sm font-semibold text-slate-300 transition hover:text-white">
+          <i data-lucide="sparkles" class="h-4 w-4 text-emerald-400"></i>
+          <span>Interview Quick Quiz</span>
+        </button>
+      </div>
+
+      <button id="toggleSavedFilterBtn" type="button"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-borderc bg-surface px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300">
+        <i data-lucide="bookmark" class="h-3.5 w-3.5"></i>
+        <span id="savedFilterLabel">Show Saved Only</span>
+      </button>
+    </div>
+
+    <!-- PANEL 1: REELS & VIDEOS -->
+    <section id="panel-reels" class="space-y-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="relative w-full sm:max-w-sm">
+          <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+          <input id="reelSearchInput" type="text" placeholder="Search Reels (e.g. Decision Tree, Ridge, Skew)..."
+                 class="w-full rounded-xl border border-borderc bg-surface py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+        </div>
+        <div id="reelCategoryFilters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="reelsGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="reelsEmptyState" class="hidden rounded-2xl border border-borderc bg-surface p-10 text-center">
+        <p class="text-sm font-semibold text-slate-300">No Reels match your current filter.</p>
+        <button id="resetReelFiltersBtn" type="button" class="mt-3 rounded-lg bg-sky-500/20 px-4 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/30">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- PANEL 2: DETAILED ML NOTES -->
+    <section id="panel-notes" class="hidden">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Sidebar Topics -->
+        <aside class="lg:col-span-4">
+          <div class="glass-card sticky top-20 rounded-2xl p-4">
+            <div class="mb-3 flex items-center justify-between">
+              <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">ML Study Modules</h2>
+              <span class="rounded-full bg-amber-400/15 px-2.5 py-0.5 text-xs font-semibold text-amber-300">Exam + Interview</span>
+            </div>
+            <div class="relative mb-3">
+              <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"></i>
+              <input id="noteSearchInput" type="text" placeholder="Filter topics..."
+                     class="w-full rounded-lg border border-borderc bg-obsidian py-2 pl-9 pr-3 text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+            </div>
+            <div id="notesSidebarList" class="space-y-2"></div>
+          </div>
+        </aside>
+
+        <!-- Active Note Reader -->
+        <article id="noteReader" class="glass-card rounded-2xl p-5 sm:p-7 lg:col-span-8"></article>
+      </div>
+    </section>
+
+    <!-- PANEL 3: INTERVIEW QUICK QUIZ -->
+    <section id="panel-quiz" class="hidden">
+      <div class="mx-auto max-w-3xl">
+        <div class="glass-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderc pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">ML Interview Rapid-Fire</span>
+              <h2 class="mt-1 text-xl font-bold text-white">Test Your Concept Clarity</h2>
+            </div>
+            <div class="rounded-xl border border-borderc bg-obsidian px-4 py-2 text-right">
+              <div class="text-xs text-slate-400">Score</div>
+              <div id="quizScoreText" class="text-lg font-extrabold text-amber-400">0 / 0</div>
+            </div>
+          </div>
+          <div id="quizContainer" class="mt-6"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reel Detail Modal -->
+  <div id="reelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-card max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalCategoryBadge" class="inline-block rounded-full bg-sky-500/15 px-3 py-1 text-xs font-semibold text-sky-300"></span>
+          <h3 id="modalTitle" class="mt-2 text-xl font-extrabold text-white"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close modal" class="rounded-lg border border-borderc bg-surface2 p-2 text-slate-300 hover:text-white">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <p id="modalSummary" class="mt-3 text-sm leading-relaxed text-slate-300"></p>
+      <div class="mt-4 rounded-xl border border-borderc bg-obsidian p-4">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Key Concepts Covered</div>
+        <ul id="modalPoints" class="mt-2.5 space-y-2 text-sm text-slate-200"></ul>
+      </div>
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <button id="modalOpenNoteBtn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-sky-400/50 bg-sky-500/15 px-4 py-2.5 text-sm font-semibold text-sky-200 hover:bg-sky-500/25">
+          <i data-lucide="book-open" class="h-4 w-4"></i>
+          <span>Read Matching ML Notes</span>
+        </button>
+        <a id="modalInstaLink" href="https://www.instagram.com/learncodecraft" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-violet-500 px-4 py-2.5 text-sm font-bold text-slate-950 hover:brightness-110">
+          <i data-lucide="external-link" class="h-4 w-4"></i>
+          <span>Watch on @learncodecraft</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl border border-emerald-400/40 bg-surface px-4 py-2.5 text-xs font-semibold text-emerald-300 shadow-xl"></div>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-borderc/80 bg-surface/60">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-center text-xs text-slate-400 sm:flex-row sm:px-6 sm:text-left">
+      <div>
+        <span class="font-bold text-white">CodeCraft Academy</span> · AI, ML, Python &amp; Coding
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://www.instagram.com/learncodecraft" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">Instagram (@learncodecraft)</a>
+        <span>·</span>
+        <span>Built for students &amp; ML interviews</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const REELS = [
+      {
+        id: 'decision-tree',
+        title: 'Decision Tree सच में आता है? (FinKart Loan System)',
+        category: 'ML Interviews',
+        duration: '2:59',
+        keyword: 'TREE',
+        accent: 'from-amber-500/20 to-emerald-500/20 border-amber-400/30',
+        badgeColor: 'text-amber-300 bg-amber-500/15',
+        noteId: 'decision-trees',
+        summary: 'A 6-stage FinTech loan approval walkthrough showing why manual if-else rules fail and how Decision Trees split data using Gini Impurity, Information Gain, Recursive Splitting, Leaf Nodes, and Pruning.',
+        points: [
+          'Measures node chaos with Gini Impurity (1 - Σp²) or Entropy',
+          'Chooses the Root Node (CIBIL > 700) via highest Information Gain',
+          'Stops splitting at pure Leaf Nodes and fixes overfitting with max_depth & Pruning',
+          'Interview flex: ensembles of trees power Random Forest & XGBoost'
+        ]
+      },
+      {
+        id: 'reg-part1',
+        title: 'Regression in ML · Part 1: Best Fit Line',
+        category: 'Regression',
+        duration: '0:55',
+        keyword: 'REG1',
+        accent: 'from-sky-500/20 to-blue-500/20 border-sky-400/30',
+        badgeColor: 'text-sky-300 bg-sky-500/15',
+        noteId: 'regression',
+        summary: 'Visual intuition of Simple Linear Regression: how minimizing squared vertical errors (MSE) finds the optimal slope and intercept.',
+        points: [
+          'Equation: y = mx + c (weight & bias)',
+          'Residual = Actual − Predicted; MSE penalizes large errors',
+          'Gradient Descent iteratively nudges slope to minimize loss'
+        ]
+      },
+      {
+        id: 'reg-part2',
+        title: 'Regression in ML · Part 2: Polynomial & Overfitting',
+        category: 'Regression',
+        duration: '0:47',
+        keyword: 'REG2',
+        accent: 'from-violet-500/20 to-sky-500/20 border-violet-400/30',
+        badgeColor: 'text-violet-300 bg-violet-500/15',
+        noteId: 'regression',
+        summary: 'When straight lines underfit curved data, Polynomial Regression bends the curve—and why degree 15 memorizes noise.',
+        points: [
+          'Adds polynomial features (x², x³...) while staying linear in weights',
+          'Low degree underfits; high degree overfits training noise',
+          'Choose degree using validation loss, never training loss alone'
+        ]
+      },
+      {
+        id: 'reg-part3',
+        title: 'Regression in ML · Part 3: Ridge (L2) & Lasso (L1)',
+        category: 'Regression',
+        duration: '0:54',
+        keyword: 'REG3',
+        accent: 'from-emerald-500/20 to-teal-500/20 border-emerald-400/30',
+        badgeColor: 'text-emerald-300 bg-emerald-500/15',
+        noteId: 'regression',
+        summary: 'How Regularization adds a penalty on large weights: Ridge shrinks weights smoothly, while Lasso drives useless features to exact zero.',
+        points: [
+          'Ridge (L2): adds λΣw² — keeps all features with smaller weights',
+          'Lasso (L1): adds λΣ|w| — performs automatic feature selection',
+          'Hyperparameter λ controls bias–variance balance'
+        ]
+      },
+      {
+        id: 'bias-variance',
+        title: 'Bias–Variance Tradeoff Explained Visually',
+        category: 'Core ML',
+        duration: '1:30',
+        keyword: 'BIAS',
+        accent: 'from-rose-500/20 to-amber-500/20 border-rose-400/30',
+        badgeColor: 'text-rose-300 bg-rose-500/15',
+        noteId: 'bias-variance',
+        summary: 'Why simple models miss patterns (High Bias) and overly complex models fluctuate wildly on new data (High Variance).',
+        points: [
+          'Total Error = Bias² + Variance + Irreducible Noise',
+          'Sweet spot sits at the minimum of the U-shaped validation error curve',
+          'Bagging lowers variance; Boosting lowers bias'
+        ]
+      },
+      {
+        id: 'curse-dim',
+        title: 'The Curse of Dimensionality in ML',
+        category: 'Core ML',
+        duration: '1:31',
+        keyword: 'DIM',
+        accent: 'from-indigo-500/20 to-cyan-500/20 border-indigo-400/30',
+        badgeColor: 'text-indigo-300 bg-indigo-500/15',
+        noteId: 'dimensionality',
+        summary: 'Why adding too many features makes data sparse, breaks Euclidean distance in KNN, and demands exponentially more training samples.',
+        points: [
+          'Volume grows exponentially with features; points drift apart',
+          'Distance-based models (KNN, K-Means) lose nearest-neighbor contrast',
+          'Solved via PCA, t-SNE, L1 feature selection, and domain pruning'
+        ]
+      },
+      {
+        id: 'ai-ml-dl',
+        title: 'AI Fundamentals: AI vs ML vs Deep Learning',
+        category: 'Core ML',
+        duration: '1:17',
+        keyword: 'AIML',
+        accent: 'from-cyan-500/20 to-blue-500/20 border-cyan-400/30',
+        badgeColor: 'text-cyan-300 bg-cyan-500/15',
+        noteId: 'ai-ml-dl',
+        summary: 'Clear nested-circle breakdown separating rule-based AI, statistical Machine Learning, and multi-layer neural Deep Learning.',
+        points: [
+          'AI: broad umbrella including search, rules, and learning systems',
+          'ML: learns patterns from structured data (needs feature engineering)',
+          'DL: neural networks that auto-extract features from images, text, audio'
+        ]
+      },
+      {
+        id: 'mmm-skew',
+        title: 'Mean, Median, Mode & Skew (Gravity Seesaw)',
+        category: 'Statistics & Prep',
+        duration: '1:17',
+        keyword: 'SKEW',
+        accent: 'from-amber-500/20 to-orange-500/20 border-amber-400/30',
+        badgeColor: 'text-amber-300 bg-amber-500/15',
+        noteId: 'scaling-skew',
+        summary: 'How a single billionaire outlier drags the Mean like a heavy weight on a seesaw while the Median stays rock-solid.',
+        points: [
+          'Right-skewed data: Mode < Median < Mean',
+          'Use Median for skewed salary/price features instead of Mean',
+          'Detect skew early before fitting linear or distance models'
+        ]
+      },
+      {
+        id: 'log-transform',
+        title: 'Log Transformation for Outliers & Skewed Data',
+        category: 'Statistics & Prep',
+        duration: '1:19',
+        keyword: 'LOG',
+        accent: 'from-emerald-500/20 to-cyan-500/20 border-emerald-400/30',
+        badgeColor: 'text-emerald-300 bg-emerald-500/15',
+        noteId: 'scaling-skew',
+        summary: 'Elastic space-warp visualization showing how np.log1p() compresses extreme right tails into a clean bell-shaped distribution.',
+        points: [
+          'Compresses large values far more than small values',
+          'Use log1p(x) = log(1 + x) safely when data contains zeros',
+          'Boosts Linear Regression and Neural Network stability'
+        ]
+      },
+      {
+        id: 'feature-scaling',
+        title: 'Feature Scaling: Normalization vs Standardization',
+        category: 'Statistics & Prep',
+        duration: '1:10',
+        keyword: 'SCALE',
+        accent: 'from-sky-500/20 to-indigo-500/20 border-sky-400/30',
+        badgeColor: 'text-sky-300 bg-sky-500/15',
+        noteId: 'scaling-skew',
+        summary: 'Why Salary (₹60,000) dominates Age (24) in KNN & Gradient Descent—and when to pick StandardScaler vs MinMaxScaler.',
+        points: [
+          'MinMaxScaler maps features to [0, 1]; sensitive to outliers',
+          'StandardScaler centers at μ=0, σ=1; preferred for SVM, Logistic, PCA',
+          'Tree models (Decision Tree, XGBoost) do NOT require scaling'
+        ]
+      },
+      {
+        id: 'hypothesis-testing',
+        title: 'Hypothesis Function & Testing in ML',
+        category: 'ML Interviews',
+        duration: '3:08',
+        keyword: 'HYP',
+        accent: 'from-purple-500/20 to-rose-500/20 border-purple-400/30',
+        badgeColor: 'text-purple-300 bg-purple-500/15',
+        noteId: 'hypothesis',
+        summary: 'Deep dive into Null vs Alternate Hypothesis, p-value intuition, Type I/II errors, and how A/B testing validates new ML models.',
+        points: [
+          'p-value < 0.05 means observed lift is unlikely due to random chance',
+          'Type I Error (False Positive) vs Type II Error (False Negative)',
+          'Directly powers production ML A/B testing before full rollout'
+        ]
+      },
+      {
+        id: 'ml-lifecycle',
+        title: 'End-to-End ML Life Cycle & Real-World Challenges',
+        category: 'ML Interviews',
+        duration: '2:06',
+        keyword: 'LIFE',
+        accent: 'from-teal-500/20 to-sky-500/20 border-teal-400/30',
+        badgeColor: 'text-teal-300 bg-teal-500/15',
+        noteId: 'ai-ml-dl',
+        summary: 'From business problem framing and data cleaning to deployment, latency budgets, and monitoring data drift in production.',
+        points: [
+          '80% of real ML effort is data quality, labeling, and leakage prevention',
+          'Track offline metrics (F1, AUC) and online business KPIs',
+          'Monitor data drift and retrain pipelines continuously'
+        ]
+      }
+    ];
+
+    const NOTES = [
+      {
+        id: 'decision-trees',
+        title: 'Decision Trees (CART, Gini, Entropy & Pruning)',
+        tag: 'Supervised · Tree Models',
+        readTime: '6 min read',
+        intro: 'A Decision Tree recursively partitions the feature space into axis-aligned regions so that each resulting leaf node is as pure as possible. It handles both classification and regression, requires zero feature scaling, and is highly interpretable.',
+        formulas: [
+          { name: 'Gini Impurity', expr: 'Gini(D) = 1 - Σ (p_i)²   (0 = pure, 0.5 = max binary mix)' },
+          { name: 'Entropy', expr: 'H(D) = - Σ p_i · log₂(p_i)   (0 = pure, 1.0 = max binary mix)' },
+          { name: 'Information Gain', expr: 'IG(D, A) = Impurity(D) - Σ (|D_v| / |D|) · Impurity(D_v)' }
+        ],
+        sections: [
+          {
+            heading: 'How Splitting Works Step-by-Step',
+            bullets: [
+              'Start at the Root Node containing all training samples.',
+              'For every feature and candidate threshold, compute the weighted impurity of child splits.',
+              'Select the split with the highest Information Gain (largest impurity drop).',
+              'Repeat recursively on each branch until a stopping criterion is met (pure node, max_depth, or min_samples_split).'
+            ]
+          },
+          {
+            heading: 'Gini vs. Entropy (Interview Favorite)',
+            bullets: [
+              'Both yield very similar trees (~98% identical splits in practice).',
+              'Gini is slightly faster because it avoids computing logarithms—default in scikit-learn.',
+              'Entropy tends to produce slightly more balanced trees when class probabilities are skewed.'
+            ]
+          },
+          {
+            heading: 'Preventing Overfitting (Pre-Pruning & Post-Pruning)',
+            bullets: [
+              'Pre-pruning: cap max_depth, set min_samples_split and min_samples_leaf, or limit max_leaf_nodes.',
+              'Post-pruning (Cost-Complexity Pruning): grow a full tree and prune weak subtrees using ccp_alpha.',
+              'Ensembles: Bagging trees reduces variance (Random Forest); Boosting shallow trees reduces bias (XGBoost, LightGBM).'
+            ]
+          }
+        ],
+        code: `from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = DecisionTreeClassifier(
+    criterion="gini",       # or "entropy"
+    max_depth=5,            # prevents deep memorization
+    min_samples_split=20,   # requires >=20 rows to split
+    ccp_alpha=0.005,        # cost-complexity pruning
+    random_state=42
+)
+model.fit(X_train, y_train)
+print("Test Accuracy:", round(model.score(X_test, y_test), 3))`,
+        interviewQa: {
+          q: 'Do Decision Trees need Feature Scaling (StandardScaler / MinMaxScaler)?',
+          a: 'No! Splits depend only on threshold comparisons (e.g., CIBIL > 700), which are invariant to monotonic scaling of individual features.'
+        }
+      },
+      {
+        id: 'regression',
+        title: 'Linear, Polynomial & Regularized Regression',
+        tag: 'Supervised · Regression',
+        readTime: '5 min read',
+        intro: 'Regression predicts continuous outputs (house prices, delivery ETA, revenue). Mastering MSE loss, polynomial features, and L1/L2 regularization is foundational for almost every ML interview.',
+        formulas: [
+          { name: 'Linear Hypothesis', expr: 'ŷ = w₁x₁ + w₂x₂ + ... + w_nx_n + b' },
+          { name: 'Ridge (L2) Loss', expr: 'J(w) = MSE + λ · Σ (w_j)²' },
+          { name: 'Lasso (L1) Loss', expr: 'J(w) = MSE + λ · Σ |w_j|' }
+        ],
+        sections: [
+          {
+            heading: 'Ridge (L2) vs. Lasso (L1)',
+            bullets: [
+              'Ridge shrinks correlated weights smoothly toward zero without eliminating them—great when multicollinearity exists.',
+              'Lasso geometry creates sharp corners on the axes, pushing weak feature weights to exact 0 (built-in feature selection).',
+              'ElasticNet combines both L1 and L2 penalties when you have many correlated features.'
+            ]
+          },
+          {
+            heading: 'Evaluation Metrics',
+            bullets: [
+              'MAE: robust to outliers, interpretable in original units.',
+              'RMSE: penalizes large errors heavily; same units as target y.',
+              'Adjusted R²: penalizes adding useless features that artificially inflate plain R².'
+            ]
+          }
+        ],
+        code: `from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler, PolynomialFeatures
+from sklearn.linear_model import Ridge, Lasso
+
+ridge_pipe = make_pipeline(
+    PolynomialFeatures(degree=2),
+    StandardScaler(),
+    Ridge(alpha=1.0)
+)
+ridge_pipe.fit(X_train, y_train)`,
+        interviewQa: {
+          q: 'Why must you scale features before applying Ridge or Lasso?',
+          a: 'Regularization penalizes the magnitude of weights. Without scaling, features with smaller numerical units get larger weights and are unfairly penalized.'
+        }
+      },
+      {
+        id: 'bias-variance',
+        title: 'Bias–Variance Tradeoff & Overfitting',
+        tag: 'Core Theory · Generalization',
+        readTime: '4 min read',
+        intro: 'Generalization is the true goal of ML. Understanding whether your model suffers from High Bias (underfitting) or High Variance (overfitting) tells you the exact next engineering fix.',
+        formulas: [
+          { name: 'Error Decomposition', expr: 'Expected Test Error = Bias² + Variance + σ² (Irreducible Noise)' }
+        ],
+        sections: [
+          {
+            heading: 'Diagnostic Matrix',
+            bullets: [
+              'High Bias (Underfitting): High training error AND high validation error. Fix: increase model complexity, add richer features, reduce regularization.',
+              'High Variance (Overfitting): Very low training error (~99%) BUT high validation error (~65%). Fix: add more training data, regularize, prune, use dropout or bagging.',
+              'Sweet Spot: Low training error with minimal gap to validation error.'
+            ]
+          }
+        ],
+        code: `from sklearn.model_selection import cross_val_score
+
+scores = cross_val_score(model, X, y, cv=5, scoring="f1")
+print(f"CV Mean: {scores.mean():.3f} | Std (Variance signal): {scores.std():.3f}")`,
+        interviewQa: {
+          q: 'Will adding more training data fix an underfitting (High Bias) model?',
+          a: 'Usually no! A linear model trying to fit a sine wave stays underfit even with 10 million rows. You need better features or a more expressive model.'
+        }
+      },
+      {
+        id: 'scaling-skew',
+        title: 'Feature Scaling, Skewness & Log Transform',
+        tag: 'Data Preprocessing',
+        readTime: '5 min read',
+        intro: 'Raw real-world features like Income (₹20k–₹50L) and Age (18–65) live on wildly different scales and often have heavy right skew. Proper preprocessing dramatically accelerates convergence and accuracy.',
+        formulas: [
+          { name: 'Standardization (Z-Score)', expr: 'x_scaled = (x - μ) / σ' },
+          { name: 'Min-Max Normalization', expr: 'x_norm = (x - x_min) / (x_max - x_min)' },
+          { name: 'Safe Log Transform', expr: 'x_log = ln(1 + x)   [np.log1p]' }
+        ],
+        sections: [
+          {
+            heading: 'Golden Rule: Prevent Data Leakage',
+            bullets: [
+              'Always call fit_transform() ONLY on X_train, then call transform() on X_test.',
+              'Fitting scalers or imputers on the full dataset leaks test distribution stats into training.'
+            ]
+          },
+          {
+            heading: 'When to Use Which Technique',
+            bullets: [
+              'StandardScaler: Linear/Logistic Regression, SVM, PCA, KNN, Neural Networks.',
+              'RobustScaler (Median & IQR): when severe outliers cannot be dropped.',
+              'Log Transform (log1p): right-skewed positive features like salary, click counts, or house prices.'
+            ]
+          }
+        ],
+        code: `import numpy as np
+from sklearn.preprocessing import StandardScaler
+
+# Compress right-skewed income safely
+X_train_log = np.log1p(X_train_income)
+
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)
+X_test_s  = scaler.transform(X_test)  # never fit on test!`,
+        interviewQa: {
+          q: 'Why use np.log1p(x) instead of np.log(x)?',
+          a: 'Because log(0) is undefined (-∞). Adding 1 via log1p(x) = ln(1 + x) maps 0 cleanly to 0 while compressing large positive tails.'
+        }
+      },
+      {
+        id: 'dimensionality',
+        title: 'Curse of Dimensionality & PCA',
+        tag: 'Unsupervised · Feature Reduction',
+        readTime: '5 min read',
+        intro: 'As the number of features d grows, the volume of the feature space explodes exponentially. Data becomes sparse, pairwise distances converge, and models easily overfit spurious correlations.',
+        formulas: [
+          { name: 'PCA Objective', expr: 'Maximize Variance(Xw) subject to ||w|| = 1 (Top-k Eigenvectors of Covariance Matrix)' }
+        ],
+        sections: [
+          {
+            heading: 'Symptoms of High Dimensionality',
+            bullets: [
+              'Nearest neighbor distance becomes almost identical to farthest neighbor distance.',
+              'Training time and memory spike while test accuracy drops (Hughes Phenomenon).'
+            ]
+          },
+          {
+            heading: 'Practical Remedies',
+            bullets: [
+              'Feature Selection: drop zero-variance columns, use L1 (Lasso) or Tree feature importances.',
+              'PCA (Principal Component Analysis): project standardized features onto orthogonal axes retaining 95% variance.',
+              'Domain Engineering: combine noisy raw columns into strong domain ratios (e.g., EMI-to-Income ratio).'
+            ]
+          }
+        ],
+        code: `from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
+
+X_scaled = StandardScaler().fit_transform(X_train)
+pca = PCA(n_components=0.95)  # keep 95% explained variance
+X_reduced = pca.fit_transform(X_scaled)
+print("Components kept:", pca.n_components_)`,
+        interviewQa: {
+          q: 'Is PCA supervised or unsupervised?',
+          a: 'Unsupervised! PCA maximizes feature variance without looking at target labels y—which means top principal components are not guaranteed to be the most predictive for classification.'
+        }
+      },
+      {
+        id: 'ai-ml-dl',
+        title: 'AI vs. ML vs. Deep Learning & ML Lifecycle',
+        tag: 'Foundations · System Design',
+        readTime: '4 min read',
+        intro: 'Knowing which tool fits the problem—simple heuristic, classical ML (XGBoost), or Deep Learning—separates junior candidates from production ML engineers.',
+        formulas: [
+          { name: 'Production Latency Budget', expr: 'Total Serving Time = Feature Fetch + Model Inference + Business Rules (< 100 ms)' }
+        ],
+        sections: [
+          {
+            heading: 'When to Pick What',
+            bullets: [
+              'Tabular / Structured Data (Loans, Churn, Pricing): Gradient Boosted Trees (XGBoost / LightGBM) usually win on speed and accuracy.',
+              'Unstructured Data (Images, Audio, Video, Natural Language): Deep Learning / Transformers dominate.',
+              'ML Lifecycle: Problem Framing → Data Collection & Cleaning → Feature Engineering → Offline Eval → Shadow/A-B Test → Drift Monitoring.'
+            ]
+          }
+        ],
+        code: `# Baseline-first workflow: always beat a simple dummy/linear baseline!
+from sklearn.dummy import DummyClassifier
+dummy = DummyClassifier(strategy="most_frequent").fit(X_train, y_train)
+print("Baseline Accuracy:", dummy.score(X_test, y_test))`,
+        interviewQa: {
+          q: 'Why start an ML project with a simple baseline instead of Deep Learning?',
+          a: 'A fast baseline validates the data pipeline, checks for target leakage, and sets a measurable benchmark so you know whether complex models justify their latency and maintenance cost.'
+        }
+      },
+      {
+        id: 'hypothesis',
+        title: 'Hypothesis Testing & A/B Testing in ML',
+        tag: 'Statistics · Production ML',
+        readTime: '5 min read',
+        intro: 'Offline metrics like AUC or F1 never guarantee business lift. Hypothesis testing lets teams prove mathematically whether Model B genuinely outperforms Model A in live traffic.',
+        formulas: [
+          { name: 'Null Hypothesis (H₀)', expr: 'μ_new - μ_old = 0  (No real difference; observed lift is noise)' },
+          { name: 'Significance Rule', expr: 'If p-value < α (0.05) → Reject H₀ (Statistically Significant)' }
+        ],
+        sections: [
+          {
+            heading: 'Type I vs. Type II Errors',
+            bullets: [
+              'Type I Error (α · False Positive): shipping a bad model thinking it improved conversion.',
+              'Type II Error (β · False Negative): rejecting a genuinely better model due to small sample size.',
+              'Statistical Power (1 - β): typically targeted at 80% before launching an A/B test.'
+            ]
+          }
+        ],
+        code: `from scipy import stats
+
+# Compare daily conversion rates of Model A vs Model B
+t_stat, p_val = stats.ttest_ind(model_b_metrics, model_a_metrics, equal_var=False)
+print(f"p-value: {p_val:.4f} ->", "Ship Model B!" if p_val < 0.05 else "Keep Model A")`,
+        interviewQa: {
+          q: 'What does a p-value of 0.02 actually mean?',
+          a: 'Assuming the Null Hypothesis is true (no real difference), there is only a 2% probability of observing a difference at least this extreme purely by random chance.'
+        }
+      }
+    ];
+
+    const QUIZ = [
+      {
+        q: 'In a binary classification node with 50% Paid and 50% Default loans, what is the Gini Impurity?',
+        options: ['0.00', '0.25', '0.50', '1.00'],
+        ans: 2,
+        exp: 'Gini = 1 - (0.5² + 0.5²) = 1 - 0.5 = 0.50 (maximum impurity for 2 classes).'
+      },
+      {
+        q: 'Which algorithm performs automatic feature selection by driving weak feature weights to exact zero?',
+        options: ['Ridge Regression (L2)', 'Lasso Regression (L1)', 'K-Means', 'MinMaxScaler'],
+        ans: 1,
+        exp: 'Lasso adds an L1 penalty (λΣ|w|), whose diamond constraint hits the axes and zeros out unimportant coefficients.'
+      },
+      {
+        q: 'Your Decision Tree gets 99.5% training accuracy and 62% test accuracy. What is happening?',
+        options: ['High Bias (Underfitting)', 'High Variance (Overfitting)', 'Perfect Generalization', 'Vanishing Gradients'],
+        ans: 1,
+        exp: 'A huge gap between train and test accuracy signals Overfitting (High Variance). Fix with max_depth, min_samples_split, or pruning.'
+      },
+      {
+        q: 'Which of these models does NOT require feature scaling?',
+        options: ['K-Nearest Neighbors (KNN)', 'Support Vector Machine (SVM)', 'Decision Tree / XGBoost', 'Logistic Regression with L2'],
+        ans: 2,
+        exp: 'Tree models split one feature at a time using thresholds, so scaling features does not change split order.'
+      },
+      {
+        q: 'Why do we call scaler.fit_transform() only on X_train and never on X_test?',
+        options: ['To save RAM', 'To prevent Data Leakage', 'Because X_test has no mean', 'To increase variance'],
+        ans: 1,
+        exp: 'Fitting on X_test leaks test set statistics (mean/std) into training, giving overly optimistic evaluation results.'
+      }
+    ];
+
+    // State
+    const state = {
+      activeTab: 'reels',
+      reelCategory: 'All',
+      reelQuery: '',
+      noteQuery: '',
+      activeNoteId: NOTES[0].id,
+      showSavedOnly: false,
+      savedIds: new Set(),
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: {}
+    };
+
+    try {
+      const stored = JSON.parse(localStorage.getItem('codecraft_saved_v1') || '[]');
+      if (Array.isArray(stored)) stored.forEach(id => state.savedIds.add(id));
+    } catch (_) {}
+
+    function persistSaved() {
+      try {
+        localStorage.setItem('codecraft_saved_v1', JSON.stringify([...state.savedIds]));
+      } catch (_) {}
+      document.getElementById('statBookmarkedCount').textContent = state.savedIds.size;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Code copied to clipboard!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Code copied to clipboard!');
+      } catch (_) {
+        showToast('Select & copy code manually');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['reels', 'notes', 'quiz'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.main-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('tab-active', active);
+        btn.classList.toggle('bg-surface', !active);
+        btn.classList.toggle('text-slate-300', !active);
+      });
+      document.getElementById('mobileNav').classList.add('hidden');
+      if (tab === 'reels') renderReels();
+      if (tab === 'notes') renderNotes();
+      if (tab === 'quiz') renderQuiz();
+    }
+
+    function renderCategoryFilters() {
+      const cats = ['All', ...new Set(REELS.map(r => r.category))];
+      const el = document.getElementById('reelCategoryFilters');
+      el.innerHTML = cats.map(c => {
+        const active = state.reelCategory === c;
+        return `<button data-cat="${c}" type="button" class="cat-btn rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+          active
+            ? 'border-sky-400 bg-sky-500/20 text-sky-200'
+            : 'border-borderc bg-surface text-slate-400 hover:border-slate-500 hover:text-white'
+        }">${c}</button>`;
+      }).join('');
+      el.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.reelCategory = btn.dataset.cat;
+          renderCategoryFilters();
+          renderReels();
+        });
+      });
+    }
+
+    function renderReels() {
+      const q = state.reelQuery.trim().toLowerCase();
+      const filtered = REELS.filter(r => {
+        const catOk = state.reelCategory === 'All' || r.category === state.reelCategory;
+        const savedOk = !state.showSavedOnly || state.savedIds.has(r.id);
+        const qOk = !q || r.title.toLowerCase().includes(q) || r.summary.toLowerCase().includes(q) || r.keyword.toLowerCase().includes(q);
+        return catOk && savedOk && qOk;
+      });
+
+      const grid = document.getElementById('reelsGrid');
+      const empty = document.getElementById('reelsEmptyState');
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(r => {
+        const saved = state.savedIds.has(r.id);
+        return `
+          <div class="glass-card group flex flex-col justify-between rounded-2xl p-5 transition hover:-translate-y-0.5">
+            <div>
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="rounded-full px-2.5 py-1 text-[11px] font-bold ${r.badgeColor}">${r.category}</span>
+                <div class="flex items-center gap-2">
+                  <span class="rounded-md bg-obsidian px-2 py-0.5 font-mono text-[11px] text-slate-400">${r.duration}</span>
+                  <button data-save-reel="${r.id}" type="button" aria-label="Save Reel"
+                          class="rounded-lg border border-borderc p-1.5 transition ${saved ? 'border-amber-400/60 bg-amber-400/15 text-amber-300' : 'bg-obsidian text-slate-400 hover:text-white'}">
+                    <i data-lucide="bookmark" class="h-3.5 w-3.5"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mb-3 rounded-xl border bg-gradient-to-br p-3.5 ${r.accent}">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-slate-300">
+                  <span>@learncodecraft</span>
+                  <span class="rounded bg-obsidian/70 px-1.5 py-0.5 font-mono text-amber-300">DM: ${r.keyword}</span>
+                </div>
+                <h3 class="mt-2 text-base font-bold leading-snug text-white">${r.title}</h3>
+              </div>
+
+              <p class="text-xs leading-relaxed text-slate-400">${r.summary}</p>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between gap-2 border-t border-borderc/80 pt-3.5">
+              <button data-open-reel="${r.id}" type="button" class="text-xs font-bold text-sky-400 hover:text-sky-300">View Breakdown →</button>
+              <button data-jump-note="${r.noteId}" type="button" class="rounded-lg border border-borderc bg-obsidian px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:border-amber-400/50 hover:text-amber-300">ML Notes</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-reel]').forEach(btn => {
+        btn.addEventListener('click', () => openReelModal(btn.dataset.openReel));
+      });
+      grid.querySelectorAll('[data-jump-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeNoteId = btn.dataset.jumpNote;
+          switchTab('notes');
+        });
+      });
+      grid.querySelectorAll('[data-save-reel]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.saveReel;
+          if (state.savedIds.has(id)) {
+            state.savedIds.delete(id);
+            showToast('Removed from saved study items');
+          } else {
+            state.savedIds.add(id);
+            showToast('Saved for quick revision!');
+          }
+          persistSaved();
+          renderReels();
+        });
+      });
+      lucide.createIcons();
+    }
+
+    function openReelModal(reelId) {
+      const r = REELS.find(item => item.id === reelId);
+      if (!r) return;
+      document.getElementById('modalCategoryBadge').textContent = `${r.category} · ${r.duration} · DM Keyword: ${r.keyword}`;
+      document.getElementById('modalTitle').textContent = r.title;
+      document.getElementById('modalSummary').textContent = r.summary;
+      document.getElementById('modalPoints').innerHTML = r.points
+        .map(p => `<li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span><span>${p}</span></li>`)
+        .join('');
+      const openNoteBtn = document.getElementById('modalOpenNoteBtn');
+      openNoteBtn.onclick = () => {
+        closeReelModal();
+        state.activeNoteId = r.noteId;
+        switchTab('notes');
+      };
+      const modal = document.getElementById('reelModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeReelModal() {
+      const modal = document.getElementById('reelModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderNotes() {
+      const q = state.noteQuery.trim().toLowerCase();
+      const filtered = NOTES.filter(n => {
+        const savedOk = !state.showSavedOnly || state.savedIds.has('note_' + n.id);
+        const qOk = !q || n.title.toLowerCase().includes(q) || n.tag.toLowerCase().includes(q) || n.intro.toLowerCase().includes(q);
+        return savedOk && qOk;
+      });
+
+      const listEl = document.getElementById('notesSidebarList');
+      listEl.innerHTML = filtered.length
+        ? filtered.map(n => {
+            const active = n.id === state.activeNoteId;
+            return `
+              <button data-select-note="${n.id}" type="button"
+                      class="w-full rounded-xl border px-3.5 py-3 text-left transition ${
+                        active ? 'note-active' : 'border-borderc/80 bg-obsidian/70 text-slate-300 hover:border-slate-600 hover:text-white'
+                      }">
+                <div class="text-xs font-bold leading-snug">${n.title}</div>
+                <div class="mt-1 flex items-center justify-between text-[11px] text-slate-400">
+                  <span>${n.tag}</span>
+                  <span>${n.readTime}</span>
+                </div>
+              </button>
+            `;
+          }).join('')
+        : `<p class="py-4 text-center text-xs text-slate-400">No matching note modules.</p>`;
+
+      listEl.querySelectorAll('[data-select-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeNoteId = btn.dataset.selectNote;
+          renderNotes();
+        });
+      });
+
+      const activeNote = NOTES.find(n => n.id === state.activeNoteId) || NOTES[0];
+      const noteKey = 'note_' + activeNote.id;
+      const isSaved = state.savedIds.has(noteKey);
+
+      const reader = document.getElementById('noteReader');
+      reader.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-borderc pb-4">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-sky-400">
+              <span>${activeNote.tag}</span>
+              <span>·</span>
+              <span class="text-slate-400">${activeNote.readTime}</span>
+            </div>
+            <h2 class="mt-1.5 text-2xl font-extrabold text-white">${activeNote.title}</h2>
+          </div>
+          <button id="saveActiveNoteBtn" type="button"
+                  class="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                    isSaved ? 'border-amber-400/60 bg-amber-400/15 text-amber-300' : 'border-borderc bg-obsidian text-slate-300 hover:text-white'
+                  }">
+            <i data-lucide="bookmark" class="h-3.5 w-3.5"></i>
+            <span>${isSaved ? 'Saved' : 'Save Note'}</span>
+          </button>
+        </div>
+
+        <p class="mt-4 text-sm leading-relaxed text-slate-300">${activeNote.intro}</p>
+
+        <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          ${activeNote.formulas.map(f => `
+            <div class="rounded-xl border border-sky-500/25 bg-obsidian p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400">${f.name}</div>
+              <div class="mt-1.5 font-mono text-xs text-amber-300 sm:text-sm">${f.expr}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="mt-6 space-y-5">
+          ${activeNote.sections.map(sec => `
+            <div>
+              <h3 class="text-base font-bold text-white">${sec.heading}</h3>
+              <ul class="mt-2.5 space-y-2 text-sm text-slate-300">
+                ${sec.bullets.map(b => `<li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>${b}</span></li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="mt-6">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Python / scikit-learn Implementation</span>
+            <button id="copyCodeBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-borderc bg-surface2 px-3 py-1 text-xs font-semibold text-sky-300 hover:border-sky-400/60">
+              <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+              <span>Copy Code</span>
+            </button>
+          </div>
+          <pre class="code-block overflow-x-auto rounded-xl p-4 font-mono text-xs leading-relaxed text-sky-100"><code>${activeNote.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-amber-400/30 bg-amber-500/10 p-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Interview Trap Q&amp;A</div>
+            <button id="toggleQaBtn" type="button" class="text-xs font-semibold text-amber-200 underline">Reveal Answer</button>
+          </div>
+          <p class="mt-2 text-sm font-semibold text-white">${activeNote.interviewQa.q}</p>
+          <p id="qaAnswerBox" class="mt-2 hidden border-t border-amber-400/20 pt-2 text-sm text-slate-200">${activeNote.interviewQa.a}</p>
+        </div>
+      `;
+
+      document.getElementById('copyCodeBtn').addEventListener('click', () => copyText(activeNote.code));
+      document.getElementById('saveActiveNoteBtn').addEventListener('click', () => {
+        if (state.savedIds.has(noteKey)) {
+          state.savedIds.delete(noteKey);
+          showToast('Note removed from saved');
+        } else {
+          state.savedIds.add(noteKey);
+          showToast('Note saved for revision!');
+        }
+        persistSaved();
+        renderNotes();
+      });
+      document.getElementById('toggleQaBtn').addEventListener('click', (e) => {
+        const box = document.getElementById('qaAnswerBox');
+        const hidden = box.classList.toggle('hidden');
+        e.target.textContent = hidden ? 'Reveal Answer' : 'Hide Answer';
+      });
+      lucide.createIcons();
+    }
+
+    function renderQuiz() {
+      const item = QUIZ[state.quizIndex];
+      const chosen = state.quizAnswered[state.quizIndex];
+      const totalAnswered = Object.keys(state.quizAnswered).length;
+      document.getElementById('quizScoreText').textContent = `${state.quizScore} / ${totalAnswered}`;
+
+      const el = document.getElementById('quizContainer');
+      el.innerHTML = `
+        <div class="mb-2 flex items-center justify-between text-xs font-semibold text-slate-400">
+          <span>Question ${state.quizIndex + 1} of ${QUIZ.length}</span>
+          <button id="resetQuizBtn" type="button" class="text-sky-400 hover:underline">Restart Quiz</button>
+        </div>
+        <h3 class="text-base font-bold text-white sm:text-lg">${item.q}</h3>
+        <div class="mt-4 space-y-2.5">
+          ${item.options.map((opt, idx) => {
+            let cls = 'border-borderc bg-obsidian text-slate-200 hover:border-sky-400/60';
+            if (chosen !== undefined) {
+              if (idx === item.ans) cls = 'border-emerald-400 bg-emerald-500/15 text-emerald-200';
+              else if (idx === chosen) cls = 'border-rose-400 bg-rose-500/15 text-rose-200';
+              else cls = 'border-borderc/60 bg-obsidian/50 text-slate-500';
+            }
+            return `<button data-quiz-opt="${idx}" type="button" ${chosen !== undefined ? 'disabled' : ''} class="w-full rounded-xl border px-4 py-3 text-left text-sm font-medium transition ${cls}">${opt}</button>`;
+          }).join('')}
+        </div>
+        ${chosen !== undefined ? `
+          <div class="mt-4 rounded-xl border border-sky-500/30 bg-sky-500/10 p-4 text-sm text-slate-200">
+            <span class="font-bold text-sky-300">Explanation:</span> ${item.exp}
+          </div>
+        ` : ''}
+        <div class="mt-5 flex items-center justify-between">
+          <button id="prevQuizBtn" type="button" ${state.quizIndex === 0 ? 'disabled' : ''} class="rounded-xl border border-borderc bg-surface2 px-4 py-2 text-xs font-semibold text-slate-200 disabled:opacity-40">← Previous</button>
+          <button id="nextQuizBtn" type="button" ${state.quizIndex === QUIZ.length - 1 ? 'disabled' : ''} class="rounded-xl bg-sky-400 px-4 py-2 text-xs font-bold text-slate-950 disabled:opacity-40">Next Question →</button>
+        </div>
+      `;
+
+      el.querySelectorAll('[data-quiz-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.quizOpt);
+          state.quizAnswered[state.quizIndex] = idx;
+          if (idx === item.ans) state.quizScore += 1;
+          renderQuiz();
+        });
+      });
+      document.getElementById('prevQuizBtn').addEventListener('click', () => {
+        if (state.quizIndex > 0) { state.quizIndex -= 1; renderQuiz(); }
+      });
+      document.getElementById('nextQuizBtn').addEventListener('click', () => {
+        if (state.quizIndex < QUIZ.length - 1) { state.quizIndex += 1; renderQuiz(); }
+      });
+      document.getElementById('resetQuizBtn').addEventListener('click', () => {
+        state.quizIndex = 0;
+        state.quizScore = 0;
+        state.quizAnswered = {};
+        renderQuiz();
+      });
+    }
+
+    // Event bindings
+    document.querySelectorAll('.main-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.dataset.nav);
+        document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    document.getElementById('brandHomeBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('ctaReelsBtn').addEventListener('click', () => {
+      switchTab('reels');
+      document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('ctaNotesBtn').addEventListener('click', () => {
+      switchTab('notes');
+      document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    });
+    document.getElementById('reelSearchInput').addEventListener('input', (e) => {
+      state.reelQuery = e.target.value;
+      renderReels();
+    });
+    document.getElementById('noteSearchInput').addEventListener('input', (e) => {
+      state.noteQuery = e.target.value;
+      renderNotes();
+    });
+    document.getElementById('resetReelFiltersBtn').addEventListener('click', () => {
+      state.reelCategory = 'All';
+      state.reelQuery = '';
+      state.showSavedOnly = false;
+      document.getElementById('reelSearchInput').value = '';
+      document.getElementById('savedFilterLabel').textContent = 'Show Saved Only';
+      renderCategoryFilters();
+      renderReels();
+    });
+    document.getElementById('toggleSavedFilterBtn').addEventListener('click', () => {
+      state.showSavedOnly = !state.showSavedOnly;
+      document.getElementById('savedFilterLabel').textContent = state.showSavedOnly ? 'Showing Saved ✓' : 'Show Saved Only';
+      if (state.activeTab === 'reels') renderReels();
+      if (state.activeTab === 'notes') renderNotes();
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', closeReelModal);
+    document.getElementById('reelModal').addEventListener('click', (e) => {
+      if (e.target.id === 'reelModal') closeReelModal();
+    });
+
+    // Init
+    document.getElementById('statReelsCount').textContent = REELS.length;
+    document.getElementById('statNotesCount').textContent = NOTES.length;
+    persistSaved();
+    renderCategoryFilters();
+    renderReels();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
