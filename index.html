@@ -109,16 +109,17 @@
   <!-- Hero -->
   <section class="hero-glow border-b border-borderc/70">
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <div class="mx-auto max-w-3xl text-center">
+      <div class="mx-auto max-w-4xl text-center">
         <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1.5 text-xs font-semibold text-sky-300">
           <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
           <span>@learncodecraft · Hinglish Visual ML &amp; Coding Hub</span>
         </div>
-        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-          AI, ML, Python &amp; Coding — <span class="bg-gradient-to-r from-sky-400 via-amber-300 to-emerald-400 bg-clip-text text-transparent">Visual Reels + Interview Notes</span>
+        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-tight">
+          <span class="block">AI, ML, Python &amp; Coding</span>
+          <span class="mt-2 block bg-gradient-to-r from-sky-400 via-amber-300 to-emerald-400 bg-clip-text text-2xl text-transparent sm:text-4xl">Visual Reels + Interview Notes + GitHub Projects</span>
         </h1>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          Every Instagram Reel breakdown, intuition diagram, formula cheat sheet, and Python <code class="rounded bg-surface2 px-1.5 py-0.5 font-mono text-xs text-sky-300">scikit-learn</code> snippet in one fast, distraction-free study portal.
+          Every Instagram Reel quick guide, formula cheat sheet, Python <code class="rounded bg-surface2 px-1.5 py-0.5 font-mono text-xs text-sky-300">scikit-learn</code> snippet, and end-to-end GitHub project in one distraction-free study portal.
         </p>
 
         <!-- Primary View Switcher -->
@@ -129,14 +130,19 @@
             <span>Browse Reels Library</span>
           </button>
           <button id="ctaNotesBtn" type="button"
-                  class="inline-flex items-center gap-2 rounded-xl border border-borderc bg-surface px-5 py-3 text-sm font-bold text-white transition hover:border-sky-400/60 hover:bg-surface2">
+                  class="inline-flex items-center gap-2 rounded-xl border border-borderc bg-surface px-5 py-3 text-sm font-bold text-white transition hover:border-amber-400/60 hover:bg-surface2">
             <i data-lucide="book-open" class="h-4 w-4 text-amber-400"></i>
-            <span>Open Detailed ML Notes</span>
+            <span>Detailed ML Notes</span>
+          </button>
+          <button id="ctaProjectsBtn" type="button"
+                  class="inline-flex items-center gap-2 rounded-xl border border-violet-400/50 bg-violet-500/15 px-5 py-3 text-sm font-bold text-violet-200 transition hover:border-violet-400 hover:bg-violet-500/25">
+            <i data-lucide="folder-git-2" class="h-4 w-4 text-violet-300"></i>
+            <span>GitHub Projects</span>
           </button>
         </div>
 
         <!-- Quick Stats -->
-        <div class="mt-9 grid grid-cols-3 gap-3 sm:gap-5">
+        <div class="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           <div class="glass-card rounded-2xl p-3.5 sm:p-4">
             <div id="statReelsCount" class="text-xl font-extrabold text-sky-400 sm:text-2xl">12</div>
             <div class="mt-0.5 text-xs text-slate-400">Visual ML Reels</div>
@@ -144,6 +150,10 @@
           <div class="glass-card rounded-2xl p-3.5 sm:p-4">
             <div id="statNotesCount" class="text-xl font-extrabold text-amber-400 sm:text-2xl">7</div>
             <div class="mt-0.5 text-xs text-slate-400">Detailed Note Modules</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5 sm:p-4">
+            <div id="statProjectsCount" class="text-xl font-extrabold text-violet-400 sm:text-2xl">8</div>
+            <div class="mt-0.5 text-xs text-slate-400">GitHub Projects</div>
           </div>
           <div class="glass-card rounded-2xl p-3.5 sm:p-4">
             <div id="statBookmarkedCount" class="text-xl font-extrabold text-emerald-400 sm:text-2xl">0</div>
@@ -266,32 +276,55 @@
     </section>
   </main>
 
-  <!-- Reel Detail Modal -->
-  <div id="reelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div class="glass-card max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl p-6 shadow-2xl">
-      <div class="flex items-start justify-between gap-4">
+  <!-- Reel Quick Study Guide Modal -->
+  <div id="reelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="glass-card max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700/80 p-6 shadow-2xl sm:p-7">
+      <div class="flex items-start justify-between gap-4 border-b border-borderc pb-4">
         <div>
-          <span id="modalCategoryBadge" class="inline-block rounded-full bg-sky-500/15 px-3 py-1 text-xs font-semibold text-sky-300"></span>
-          <h3 id="modalTitle" class="mt-2 text-xl font-extrabold text-white"></h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modalCategoryBadge" class="inline-block rounded-full bg-sky-500/15 px-3 py-1 text-xs font-semibold text-sky-300"></span>
+            <span id="modalDurationBadge" class="inline-block rounded-full bg-surface2 px-2.5 py-1 font-mono text-xs text-slate-300"></span>
+            <span id="modalKeywordBadge" class="inline-block rounded-full bg-amber-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-amber-300"></span>
+          </div>
+          <h3 id="modalTitle" class="mt-2.5 text-xl font-extrabold leading-snug text-white sm:text-2xl"></h3>
         </div>
-        <button id="closeModalBtn" type="button" aria-label="Close modal" class="rounded-lg border border-borderc bg-surface2 p-2 text-slate-300 hover:text-white">
+        <button id="closeModalBtn" type="button" aria-label="Close modal" class="rounded-lg border border-borderc bg-surface2 p-2 text-slate-300 transition hover:bg-slate-700 hover:text-white">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
-      <p id="modalSummary" class="mt-3 text-sm leading-relaxed text-slate-300"></p>
-      <div class="mt-4 rounded-xl border border-borderc bg-obsidian p-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Key Concepts Covered</div>
-        <ul id="modalPoints" class="mt-2.5 space-y-2 text-sm text-slate-200"></ul>
+
+      <!-- Simple English Overview -->
+      <div class="mt-5 rounded-xl border border-sky-500/25 bg-sky-500/5 p-4">
+        <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-300">
+          <i data-lucide="lightbulb" class="h-3.5 w-3.5"></i>
+          <span>In Simple Words</span>
+        </div>
+        <p id="modalSummary" class="mt-2 text-[15px] leading-7 text-slate-100"></p>
       </div>
-      <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <button id="modalOpenNoteBtn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-sky-400/50 bg-sky-500/15 px-4 py-2.5 text-sm font-semibold text-sky-200 hover:bg-sky-500/25">
+
+      <!-- Step-by-Step Numbered Cards -->
+      <div class="mt-5">
+        <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-400">
+          <i data-lucide="list-checks" class="h-3.5 w-3.5"></i>
+          <span>Step-by-Step Concept Flow</span>
+        </div>
+        <ol id="modalPoints" class="mt-3 space-y-2.5"></ol>
+      </div>
+
+      <!-- Quick Study Action Bar -->
+      <div class="mt-6 flex flex-wrap items-center gap-2.5 border-t border-borderc pt-5">
+        <button id="modalOpenNoteBtn" type="button" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2.5 text-sm font-semibold text-amber-200 transition hover:bg-amber-500/25">
           <i data-lucide="book-open" class="h-4 w-4"></i>
-          <span>Read Matching ML Notes</span>
+          <span>Full ML Notes</span>
+        </button>
+        <button id="modalOpenProjectsBtn" type="button" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-violet-400/50 bg-violet-500/15 px-4 py-2.5 text-sm font-semibold text-violet-200 transition hover:bg-violet-500/25">
+          <i data-lucide="folder-git-2" class="h-4 w-4"></i>
+          <span>GitHub Code</span>
         </button>
         <a id="modalInstaLink" href="https://www.instagram.com/learncodecraft" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-violet-500 px-4 py-2.5 text-sm font-bold text-slate-950 hover:brightness-110">
+           class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-violet-500 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:brightness-110">
           <i data-lucide="external-link" class="h-4 w-4"></i>
-          <span>Watch on @learncodecraft</span>
+          <span>Watch Reel</span>
         </a>
       </div>
     </div>
@@ -1059,7 +1092,7 @@ print(f"p-value: {p_val:.4f} ->", "Ship Model B!" if p_val < 0.05 else "Keep Mod
             </div>
 
             <div class="mt-4 flex items-center justify-between gap-2 border-t border-borderc/80 pt-3.5">
-              <button data-open-reel="${r.id}" type="button" class="text-xs font-bold text-sky-400 hover:text-sky-300">View Breakdown →</button>
+              <button data-open-reel="${r.id}" type="button" class="inline-flex items-center gap-1 rounded-lg bg-sky-500/10 px-2.5 py-1.5 text-xs font-bold text-sky-300 transition hover:bg-sky-500/20 hover:text-sky-200">Quick Study Guide →</button>
               <button data-jump-note="${r.noteId}" type="button" class="rounded-lg border border-borderc bg-obsidian px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:border-amber-400/50 hover:text-amber-300">ML Notes</button>
             </div>
           </div>
@@ -1095,17 +1128,31 @@ print(f"p-value: {p_val:.4f} ->", "Ship Model B!" if p_val < 0.05 else "Keep Mod
     function openReelModal(reelId) {
       const r = REELS.find(item => item.id === reelId);
       if (!r) return;
-      document.getElementById('modalCategoryBadge').textContent = `${r.category} · ${r.duration} · DM Keyword: ${r.keyword}`;
+      document.getElementById('modalCategoryBadge').textContent = r.category;
+      document.getElementById('modalDurationBadge').textContent = `Duration: ${r.duration}`;
+      document.getElementById('modalKeywordBadge').textContent = `DM: ${r.keyword}`;
       document.getElementById('modalTitle').textContent = r.title;
       document.getElementById('modalSummary').textContent = r.summary;
       document.getElementById('modalPoints').innerHTML = r.points
-        .map(p => `<li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span><span>${p}</span></li>`)
+        .map((p, idx) => `
+          <li class="flex items-start gap-3 rounded-xl border border-borderc bg-obsidian/90 p-3.5">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-sky-500/15 font-mono text-xs font-bold text-sky-300">0${idx + 1}</span>
+            <span class="text-sm leading-6 text-slate-200">${p}</span>
+          </li>
+        `)
         .join('');
       const openNoteBtn = document.getElementById('modalOpenNoteBtn');
       openNoteBtn.onclick = () => {
         closeReelModal();
         state.activeNoteId = r.noteId;
         switchTab('notes');
+        document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+      };
+      const openProjBtn = document.getElementById('modalOpenProjectsBtn');
+      openProjBtn.onclick = () => {
+        closeReelModal();
+        switchTab('projects');
+        document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
       };
       const modal = document.getElementById('reelModal');
       modal.classList.remove('hidden');
@@ -1316,6 +1363,10 @@ print(f"p-value: {p_val:.4f} ->", "Ship Model B!" if p_val < 0.05 else "Keep Mod
     });
     document.getElementById('ctaNotesBtn').addEventListener('click', () => {
       switchTab('notes');
+      document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('ctaProjectsBtn').addEventListener('click', () => {
+      switchTab('projects');
       document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
     });
     document.getElementById('mobileMenuBtn').addEventListener('click', () => {
